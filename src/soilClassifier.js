@@ -15,7 +15,7 @@ export async function loadModel(onProgress) {
 
   isLoading = true;
   try {
-    model = await tf.loadGraphModel('/model/model.json', {
+    model = await tf.loadGraphModel(`${import.meta.env.BASE_URL}model/model.json`, {
       onProgress: (fraction) => {
         if (onProgress) onProgress(fraction);
       },
