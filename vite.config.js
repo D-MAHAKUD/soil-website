@@ -9,7 +9,7 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, '.'),
     },
   },
-  base: '/soil-website/',
+  base: './',
   build: {
     chunkSizeWarningLimit: 800,
     rollupOptions: {
