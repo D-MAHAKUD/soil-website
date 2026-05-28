@@ -1,13 +1,7 @@
-import { useRef, ChangeEvent } from 'react';
+import { useRef } from 'react';
 import { Camera, Image as ImageIcon, UploadCloud } from 'lucide-react';
-import type { SupportedLanguage } from '../types';
 
-interface ImageUploaderProps {
-  onImageSelected: (base64: string) => void;
-  language: SupportedLanguage;
-}
-
-const uploaderText: Record<SupportedLanguage, { title: string; desc: string; camera: string; file: string }> = {
+const uploaderText = {
   English: {
     title: 'Upload a soil sample',
     desc: 'Take a clear photo of the soil surface. The model works best with close-up shots in natural light.',
@@ -28,12 +22,12 @@ const uploaderText: Record<SupportedLanguage, { title: string; desc: string; cam
   },
 };
 
-export default function ImageUploader({ onImageSelected, language }: ImageUploaderProps) {
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const cameraInputRef = useRef<HTMLInputElement>(null);
+export default function ImageUploader({ onImageSelected, language }) {
+  const fileInputRef = useRef(null);
+  const cameraInputRef = useRef(null);
   const t = uploaderText[language];
 
-  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();

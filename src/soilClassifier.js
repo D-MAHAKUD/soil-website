@@ -1,30 +1,23 @@
 import * as tf from '@tensorflow/tfjs';
-import type { ClassificationResult, SupportedLanguage } from './types';
-import { SOIL_CLASSES, SOIL_DATA } from './soilData';
+import { SOIL_CLASSES, SOIL_DATA } from './soilData.js';
 
-let model: tf.GraphModel | null = null;
+let model = null;
 let isLoading = false;
 
-/**
- * Load the TensorFlow.js graph model. Cached after first load.
- */
-export async function loadModel(
-  onProgress?: (fraction: number) => void
-): Promise<tf.GraphModel> {
+export async function loadModel(onProgress) {
   if (model) return model;
   if (isLoading) {
-    // Wait for concurrent load to finish
     while (isLoading) {
       await new Promise((r) => setTimeout(r, 100));
     }
-    return model!;
+    return model;
   }
 
   isLoading = true;
   try {
     model = await tf.loadGraphModel('/model/model.json', {
       onProgress: (fraction) => {
-        onProgress?.(fraction);
+        if (onProgress) onProgress(fraction);
       },
     });
     return model;
@@ -33,13 +26,7 @@ export async function loadModel(
   }
 }
 
-/**
- * Preprocess an image to the model's expected format:
- * - Resize to 224×224
- * - Normalize pixel values to [0, 1]
- * - Add batch dimension
- */
-function preprocessImage(imageBase64: string): Promise<tf.Tensor4D> {
+function preprocessImage(imageBase64) {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.crossOrigin = 'anonymous';
@@ -49,7 +36,7 @@ function preprocessImage(imageBase64: string): Promise<tf.Tensor4D> {
           const imageTensor = tf.browser.fromPixels(img);
           const resized = tf.image.resizeBilinear(imageTensor, [224, 224]);
           const normalized = resized.div(255.0);
-          return normalized.expandDims(0) as tf.Tensor4D;
+          return normalized.expandDims(0);
         });
         resolve(tensor);
       } catch (e) {
@@ -61,26 +48,17 @@ function preprocessImage(imageBase64: string): Promise<tf.Tensor4D> {
   });
 }
 
-/**
- * Classify soil from an uploaded image using the CNN model.
- */
-export async function classifySoil(
-  imageBase64: string,
-  language: SupportedLanguage,
-  onProgress?: (fraction: number) => void
-): Promise<ClassificationResult> {
+export async function classifySoil(imageBase64, language, onProgress) {
   const loadedModel = await loadModel(onProgress);
 
   const inputTensor = await preprocessImage(imageBase64);
 
-  const prediction = loadedModel.predict(inputTensor) as tf.Tensor;
+  const prediction = loadedModel.predict(inputTensor);
   const probabilities = await prediction.data();
 
-  // Clean up tensors
   inputTensor.dispose();
   prediction.dispose();
 
-  // Find top class
   let maxIdx = 0;
   let maxProb = 0;
   for (let i = 0; i < probabilities.length; i++) {

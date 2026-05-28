@@ -6,10 +6,9 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, '.'),
+      '@': path.resolve(import.meta.dirname, '.'),
     },
   },
-  // For GitHub Pages: set to '/<repo-name>/' when deploying.
   base: '/',
   build: {
     chunkSizeWarningLimit: 800,

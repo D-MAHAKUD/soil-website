@@ -1,23 +1,18 @@
 import { SOIL_DATA } from '../soilData';
-import type { SupportedLanguage } from '../types';
 
-interface SoilGalleryProps {
-  language: SupportedLanguage;
-}
-
-const sectionTitle: Record<SupportedLanguage, string> = {
+const sectionTitle = {
   English: 'Soil Types of India',
   Hindi: 'भारत की मिट्टी के प्रकार',
   Odia: 'ଭାରତର ମୃତ୍ତିକା ପ୍ରକାର',
 };
 
-const sectionSubtitle: Record<SupportedLanguage, string> = {
+const sectionSubtitle = {
   English: 'Learn about the five major soil types found across Indian agricultural land.',
   Hindi: 'भारतीय कृषि भूमि में पाई जाने वाली पाँच प्रमुख मिट्टी के बारे में जानें।',
   Odia: 'ଭାରତୀୟ କୃଷି ଜମିରେ ମିଳୁଥିବା ପାଞ୍ଚଟି ପ୍ରମୁଖ ମୃତ୍ତିକା ବିଷୟରେ ଜାଣନ୍ତୁ।',
 };
 
-export default function SoilGallery({ language }: SoilGalleryProps) {
+export default function SoilGallery({ language }) {
   const soils = Object.values(SOIL_DATA);
 
   return (

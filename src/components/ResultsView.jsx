@@ -1,14 +1,6 @@
 import { ArrowLeft, Leaf, Sprout, FlaskConical, Droplets } from 'lucide-react';
-import type { ClassificationResult, SupportedLanguage } from '../types';
 
-interface ResultsViewProps {
-  image: string;
-  result: ClassificationResult;
-  onReset: () => void;
-  language: SupportedLanguage;
-}
-
-const labels: Record<SupportedLanguage, Record<string, string>> = {
+const labels = {
   English: {
     soilType: 'Soil Type',
     confidence: 'Confidence',
@@ -38,7 +30,7 @@ const labels: Record<SupportedLanguage, Record<string, string>> = {
   },
 };
 
-export default function ResultsView({ image, result, onReset, language }: ResultsViewProps) {
+export default function ResultsView({ image, result, onReset, language }) {
   const l = labels[language];
 
   return (

@@ -1,25 +1,8 @@
-import type { SupportedLanguage } from './types';
 
-/**
- * Static soil data — crop recommendations, fertilizers, NPK, descriptions,
- * and reference images, derived from the dataset/data_core.csv analysis.
- */
 
-export interface SoilInfo {
-  id: string;
-  name: Record<SupportedLanguage, string>;
-  image: string;
-  color: string;           // CSS accent color for UI
-  crops: Record<SupportedLanguage, string[]>;
-  fertilizers: string[];
-  npk: { n: number; p: number; k: number };
-  description: Record<SupportedLanguage, string>;
-  characteristics: Record<SupportedLanguage, string[]>;
-}
+export const SOIL_CLASSES = ['Black', 'Clayey', 'Loamy', 'Red', 'Sandy'];
 
-export const SOIL_CLASSES = ['Black', 'Clayey', 'Loamy', 'Red', 'Sandy'] as const;
-
-export const SOIL_DATA: Record<string, SoilInfo> = {
+export const SOIL_DATA = {
   Black: {
     id: 'black',
     name: { English: 'Black Soil', Hindi: 'काली मिट्टी', Odia: 'କଳା ମାଟି' },

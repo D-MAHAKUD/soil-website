@@ -1,14 +1,9 @@
 import { Loader2 } from 'lucide-react';
 
-interface LoadingOverlayProps {
-  message?: string;
-  progress?: number;
-}
-
 export default function LoadingOverlay({
   message = 'Analysing soil...',
   progress,
-}: LoadingOverlayProps) {
+}) {
   return (
     <div className="loading-overlay">
       <div className="loading-card">
