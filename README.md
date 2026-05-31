@@ -42,7 +42,7 @@ npm run deploy
 
 ## Tech Stack
 
-- **React 19** + TypeScript
+- **React 19** + Javascript
 - **Vite** — fast dev server and build tool
 - **TailwindCSS 4** — utility-first styling
 - **Motion** — animations
